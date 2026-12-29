@@ -89,6 +89,8 @@ export class Application {
     primary.dataset.i18nAria = runnable ? 'run' : 'compile';
     primary.dataset.i18nTitle = runnable ? 'run.title' : 'compile';
     primary.ariaLabel = t(primary.dataset.i18nAria);
+    $('compile-label').dataset.i18n = primary.dataset.i18nAria;
+    $('compile-label').textContent = primary.ariaLabel;
     primary.title = t(primary.dataset.i18nTitle);
     setIcon(primary, runnable ? 'run' : 'codegen');
     for (const id of ['compile-only', 'analyze']) $(id).disabled = busy;

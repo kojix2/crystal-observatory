@@ -53,6 +53,7 @@ test('empty prelude allows IR compilation and disables execution of a standard-p
     app.updateControls();
     assert.equal(get('compile-run').disabled, false);
     assert.equal(get('compile-run').ariaLabel, t('compile'));
+    assert.equal(get('compile-label').textContent, t('compile'));
     assert.equal(get('compile-run').title, t('compile'));
     assert.equal(get('compile-only').disabled, false);
     assert.equal(get('rerun').disabled, true);
@@ -63,6 +64,7 @@ test('empty prelude allows IR compilation and disables execution of a standard-p
     get('prelude').checked = true;
     app.updateControls();
     assert.equal(get('compile-run').ariaLabel, t('run'));
+    assert.equal(get('compile-label').textContent, t('run'));
     assert.equal(get('compile-run').title, t('run.title'));
     assert.equal(get('rerun').disabled, false);
     assert.equal(get('prelude-hint').hidden, true);

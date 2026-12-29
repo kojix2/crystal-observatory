@@ -12,8 +12,8 @@ export const learningMessages = {
     'Навигация',
   ),
   'learning.navigation.hide': entry(
-    '左のアイコン列を隠す',
-    'Hide navigation icons',
+    'ナビゲーションバーを隠す',
+    'Hide navigation bar',
     'Ocultar iconos de navegación',
     '隐藏导航图标',
     'Masquer les icônes de navigation',
@@ -21,8 +21,8 @@ export const learningMessages = {
     'Скрыть значки навигации',
   ),
   'learning.navigation.show': entry(
-    '左のアイコン列を表示',
-    'Show navigation icons',
+    'ナビゲーションバーを表示',
+    'Show navigation bar',
     'Mostrar iconos de navegación',
     '显示导航图标',
     'Afficher les icônes de navigation',

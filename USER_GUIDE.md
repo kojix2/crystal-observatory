@@ -49,7 +49,7 @@ Share URLs are limited to 16 KiB, decoded source to 256 KiB, and API responses t
 2 MiB. GitHub requests time out after 15 seconds. Loading errors preserve the
 current code, and edits or another operation cancel a pending import.
 
-Open **API & sharing** in the sidebar for examples and parameter descriptions,
+Open **API & sharing** in the navigation bar for examples and parameter descriptions,
 or use `?page=api` to link to that reference. On phones it is in the bottom menu,
 along with a button to return to Observatory. **Share / open URL** also accepts
 an existing Observatory source link.
@@ -63,9 +63,11 @@ label. The template icon opens a dialog of examples; selecting one opens its
 bundled recording and displays its source code. Switch to AST to inspect the
 recording. Close the dialog or press Escape to return without changing the
 current document.
-Language, GitHub, and Settings are at the bottom of the left sidebar.
-The button below Settings hides the icon sidebar. Restore it from the button
-before the observation tabs, or from the upper-left corner of a learning page.
+You can also open a template from the empty **Compilation trace** panel.
+
+Language, GitHub, and Settings are at the right of the top navigation bar.
+The arrow beside Settings hides the bar. Restore it with **Menu** at the
+bottom left of the workspace or a learning page.
 This choice is saved in the browser.
 
 Templates progress from normalization and constant branches to method

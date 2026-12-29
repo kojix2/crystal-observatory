@@ -7,7 +7,7 @@ export function setupMobileWorkspace(onModeChange) {
   const navigation = $('mobile-navigation');
   const options = $('header-options');
   const menuButton = $('more-actions');
-  // The desktop sidebar becomes the phone menu; comparison joins it on phones.
+  // The desktop navigation bar becomes the phone menu; comparison joins it on phones.
   const relocated = [
     ['header-options', document.body],
     ['compare-view', options],

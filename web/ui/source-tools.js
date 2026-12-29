@@ -13,6 +13,8 @@ export function setupSourceTools(app) {
     if (file) app.openSource(file);
   };
   $('save-source').onclick = () => app.saveSource();
-  $('open-templates').onclick = () => $('templates').showModal();
+  const openTemplates = () => $('templates').showModal();
+  $('open-templates').onclick = openTemplates;
+  $('trace-templates').onclick = openTemplates;
   $('close-templates').onclick = () => $('templates').close();
 }

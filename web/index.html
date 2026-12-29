@@ -4,19 +4,19 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
   <title>Crystal Observatory</title>
   <meta name="description" data-i18n-content="app.description" content="Crystal compiler explorer">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#14272e">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <nav id="learning-navigation" class="learning-navigation" data-i18n-aria="learning.navigation">
-  <a class="brand" href="./" aria-label="Crystal Observatory"><img class="mark" src="./mark.svg" alt="" width="24" height="28"><h1 class="sr-only">Crystal Observatory</h1></a>
+  <a class="brand" href="./" aria-label="Crystal Observatory"><img class="mark" src="./mark.svg" alt="" width="24" height="28"><h1>Crystal <span>Observatory</span></h1></a>
   <button type="button" data-learning-view="observatory" aria-current="page" aria-controls="app" data-i18n-aria="learning.observatory" data-i18n-title="learning.observatory"><svg class="icon" data-icon="observatory" data-size="20" width="20" height="20"></svg></button>
   <div class="learning-navigation-divider" aria-hidden="true"></div>
-  <button type="button" data-learning-view="workflow" aria-controls="learning-panel" data-i18n-aria="learning.workflow" data-i18n-title="learning.workflow"><svg class="icon" data-icon="workflow" data-size="20" width="20" height="20"></svg></button>
-  <button type="button" data-learning-view="nodes" aria-controls="learning-panel" data-i18n-aria="learning.nodes" data-i18n-title="learning.nodes"><svg class="icon" data-icon="nodes" data-size="20" width="20" height="20"></svg></button>
-  <button type="button" data-learning-view="visitors" aria-controls="learning-panel" data-i18n-aria="learning.visitors" data-i18n-title="learning.visitors"><svg class="icon" data-icon="visitors" data-size="20" width="20" height="20"></svg></button>
-  <button type="button" data-learning-view="api" aria-controls="learning-panel" data-i18n-aria="learning.api" data-i18n-title="learning.api"><svg class="icon" data-icon="api" data-size="20" width="20" height="20"></svg></button>
+  <button type="button" data-learning-view="workflow" aria-controls="learning-panel" data-i18n-aria="learning.workflow" data-i18n-title="learning.workflow"><svg class="icon" data-icon="workflow" data-size="20" width="20" height="20"></svg><span data-i18n="learning.workflow">Workflow</span></button>
+  <button type="button" data-learning-view="nodes" aria-controls="learning-panel" data-i18n-aria="learning.nodes" data-i18n-title="learning.nodes"><svg class="icon" data-icon="nodes" data-size="20" width="20" height="20"></svg><span data-i18n="learning.nodes">Node catalog</span></button>
+  <button type="button" data-learning-view="visitors" aria-controls="learning-panel" data-i18n-aria="learning.visitors" data-i18n-title="learning.visitors"><svg class="icon" data-icon="visitors" data-size="20" width="20" height="20"></svg><span data-i18n="learning.visitors">Visitor catalog</span></button>
+  <button type="button" data-learning-view="api" aria-controls="learning-panel" data-i18n-aria="learning.api" data-i18n-title="learning.api"><svg class="icon" data-icon="api" data-size="20" width="20" height="20"></svg><span data-i18n="learning.api">API &amp; sharing</span></button>
   <div id="header-options" class="header-actions">
     <select id="language" data-i18n-aria="language" data-i18n-title="language"><option value="en">EN</option><option value="ja">JA</option><option value="es">ES</option><option value="zh-CN">中文</option><option value="fr">FR</option><option value="de">DE</option><option value="ru">RU</option></select>
     <a class="quiet icon-button" href="https://github.com/kojix2/crystal-observatory" target="_blank" rel="noreferrer" data-i18n-title="github" data-i18n-aria="github" title="GitHub repository" aria-label="GitHub repository"><svg class="icon" data-icon="github" width="16" height="16"></svg></a>
@@ -31,7 +31,7 @@
   <section class="workbench" id="workbench" data-i18n-aria="workspace">
     <section class="side-panel panel" id="side-panel" tabindex="-1" aria-labelledby="trace-title">
       <div class="panel-head side-head">
-        <h2 id="trace-title" data-i18n="trace">Compilation trace</h2>
+        <svg class="icon" data-icon="history" width="16" height="16"></svg><h2 id="trace-title" data-i18n="trace">Compilation trace</h2>
         <button id="trace-file-tools" type="button" class="quiet icon-button" popovertarget="trace-file-actions" data-i18n-aria="files.traceActions" data-i18n-title="files.traceActions"><svg class="icon" data-icon="menu" width="16" height="16"></svg></button>
         <button id="history-tools" class="quiet icon-button" popovertarget="history-controls" data-i18n-aria="trace.filters" data-i18n-title="trace.filters"><svg class="icon" data-icon="filter" width="16" height="16"></svg></button>
         <button id="toggle-trace" class="quiet icon-button" data-i18n-aria="side.collapse" data-i18n-title="side.collapse" aria-expanded="true" aria-controls="side-panel"><svg class="icon" data-icon="collapse" width="16" height="16"></svg></button>
@@ -51,7 +51,10 @@
           <div class="filter-actions"><button id="clear-filter" class="quiet" data-i18n="clear">Clear</button></div>
         </div>
         <div class="trace-content" id="trace-content"><ol id="events" class="event-outline" role="list"></ol>
-          <p id="trace-empty-message" class="empty" data-i18n="trace.empty" hidden>Compile or parse source to see stages and events.</p>
+          <div id="trace-empty-message" class="empty" hidden>
+            <p data-i18n="trace.empty">Compile or parse source to see stages and events.</p>
+            <button id="trace-templates" type="button" aria-haspopup="dialog" aria-controls="templates"><svg class="icon" data-icon="templates" width="16" height="16"></svg><span data-i18n="files.openTemplates">Open template</span></button>
+          </div>
           <p id="history-no-match" class="empty" data-i18n="event.none" hidden>No events match the current filter.</p>
         </div>
         <div class="table-footer"><button id="page-prev" class="quiet icon-button" data-i18n-aria="page.previous" data-i18n-title="page.previous"><svg class="icon" data-icon="previous" data-size="12" width="12" height="12"></svg></button><span id="page-state"></span><button id="page-next" class="quiet icon-button" data-i18n-aria="page.next" data-i18n-title="page.next"><svg class="icon" data-icon="next" data-size="12" width="12" height="12"></svg></button></div>
@@ -84,7 +87,7 @@
       <section id="run-view" class="run-view" aria-labelledby="output-title">
         <div class="run-compile-tools">
           <div class="compile-actions">
-            <button id="compile-run" class="primary icon-button" data-i18n-aria="run" data-i18n-title="run.title"><svg class="icon" data-icon="run" width="16" height="16"></svg></button>
+            <button id="compile-run" class="primary icon-button" data-i18n-aria="run" data-i18n-title="run.title"><svg class="icon" data-icon="run" width="16" height="16"></svg><span id="compile-label">Compile &amp; run</span></button>
             <button id="compile-options-button" class="quiet icon-button" popovertarget="compile-options" data-i18n-aria="compile.options" data-i18n-title="compile.options"><svg class="icon" data-icon="dropdown" width="16" height="16"></svg></button>
           </div>
           <div id="compile-options" class="compile-menu" popover="auto" data-i18n-aria="compile.options">
@@ -129,7 +132,19 @@
     </article>
     <div class="splitter" id="inspector-splitter" role="separator" tabindex="0" data-i18n-aria="split.inspector" aria-orientation="vertical" aria-controls="graph-panel inspector-panel"></div>
     <aside class="inspector-panel" id="inspector-panel" tabindex="-1">
-      <div id="inspector-empty" class="empty" data-i18n="trace.empty">Compile or parse source to see stages and events.</div>
+      <div id="inspector-empty">
+        <svg class="ast-svg" viewBox="0 0 164 100" width="164" height="100" aria-hidden="true" fill="var(--paper)" stroke="currentColor" stroke-width="1.5">
+          <path d="M82 22v12H32q-5 0-5 5v9m55-14h50q5 0 5 5v9m0 16v10h-23q-4 0-4 4v6m27-10h13q4 0 4 4v6" fill="none"/>
+          <rect x="51" y="2" width="62" height="20" rx="5"/>
+          <rect x="5" y="48" width="44" height="16" rx="4"/>
+          <rect x="115" y="48" width="44" height="16" rx="4" stroke="var(--accent)" fill="var(--selection)"/>
+          <circle cx="110" cy="90" r="6"/><circle cx="154" cy="90" r="6"/>
+          <path d="M63 12h38M15 56h24" stroke-linecap="round"/>
+          <path d="M125 56h24" stroke="var(--accent)" stroke-linecap="round"/>
+        </svg>
+        <h2 data-i18n="node.details">Node details</h2>
+        <p data-i18n="inspector.empty">Select a node in the AST to inspect its source and type.</p>
+      </div>
       <section class="panel detail-panel" id="node-panel" tabindex="-1" data-i18n-aria="node.details">
         <div class="node-content">
           <div class="node-identity">

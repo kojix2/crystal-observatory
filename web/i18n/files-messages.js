@@ -100,6 +100,15 @@ export const filesMessages = {
     'Keine Vorlagen verfügbar.',
     'Шаблоны недоступны.',
   ),
+  'inspector.empty': entry(
+    'AST でノードを選ぶと、対応するソースコードと型を確認できます。',
+    'Select a node in the AST to inspect its source and type.',
+    'Selecciona un nodo del AST para ver su código y su tipo.',
+    '在 AST 中选择节点，查看对应的源码和类型。',
+    'Sélectionnez un nœud de l’AST pour voir son code source et son type.',
+    'Wähle einen AST-Knoten aus, um seinen Quellcode und Typ zu sehen.',
+    'Выберите узел AST, чтобы увидеть его исходный код и тип.',
+  ),
   'trace.empty': entry(
     'コンパイルまたは構文解析を行うと、工程とイベントが表示されます。',
     'Compile or parse source to see stages and events.',
